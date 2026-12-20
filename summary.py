@@ -1,6 +1,5 @@
 
 import sys
-from collections import Counter
 
 filename = sys.argv[1]
 position = int(sys.argv[2])
@@ -13,7 +12,7 @@ if len(sys.argv) > 3:
 with open(filename, "r", errors="replace") as file:
     lines = file.readlines()
 
-counts = Counter()
+counts = {}
 skipped = 0
 
 for line in lines:
@@ -28,12 +27,30 @@ for line in lines:
         continue
 
     key = fields[position]
-    counts[key] += 1
+
+    if key in counts:
+        counts[key] += 1
+    else:
+        counts[key] = 1
 
 print("Total lines:", len(lines))
 print("\nTop 5:\n")
 
-for key, count in counts.most_common(5):
-    print(key, count)
+for i in range(5):
+
+    if not counts:
+        break
+
+    best_key = ""
+    best_count = -1
+
+    for key in counts:
+        if counts[key] > best_count:
+            best_key = key
+            best_count = counts[key]
+
+    print(best_key, best_count)
+
+    del counts[best_key]
 
 print("\nSkipped", skipped, "lines that didn't fit the expected format")
