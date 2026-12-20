@@ -5,12 +5,21 @@ from collections import Counter
 filename = sys.argv[1]
 position = int(sys.argv[2])
 
+keyword = None
+
+if len(sys.argv) > 3:
+    keyword = sys.argv[3].lower()
+
 with open(filename, "r", errors="replace") as file:
     lines = file.readlines()
 
 counts = Counter()
 
 for line in lines:
+
+    if keyword is not None and keyword not in line.lower():
+        continue
+
     fields = line.split()
 
     if len(fields) > position:
