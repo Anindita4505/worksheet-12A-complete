@@ -14,6 +14,7 @@ with open(filename, "r", errors="replace") as file:
     lines = file.readlines()
 
 counts = Counter()
+skipped = 0
 
 for line in lines:
 
@@ -22,12 +23,17 @@ for line in lines:
 
     fields = line.split()
 
-    if len(fields) > position:
-        key = fields[position]
-        counts[key] += 1
+    if len(fields) <= position:
+        skipped += 1
+        continue
+
+    key = fields[position]
+    counts[key] += 1
 
 print("Total lines:", len(lines))
 print("\nTop 5:\n")
 
 for key, count in counts.most_common(5):
     print(key, count)
+
+print("\nSkipped", skipped, "lines that didn't fit the expected format")
