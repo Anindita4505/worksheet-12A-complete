@@ -34,23 +34,39 @@ for line in lines:
         counts[key] = 1
 
 print("Total lines:", len(lines))
-print("\nTop 5:\n")
+
+top_five = []
+remaining = counts.copy()
 
 for i in range(5):
 
-    if not counts:
+    if not remaining:
         break
 
     best_key = ""
     best_count = -1
 
-    for key in counts:
-        if counts[key] > best_count:
+    for key in remaining:
+        if remaining[key] > best_count:
             best_key = key
-            best_count = counts[key]
+            best_count = remaining[key]
 
-    print(best_key, best_count)
+    top_five.append((best_key, best_count))
+    del remaining[best_key]
 
-    del counts[best_key]
+print("\nTop 5:\n")
+
+for key, count in top_five:
+    print(key, count)
+
+print("\nTop 5 bar chart:\n")
+
+if top_five:
+    max_count = top_five[0][1]
+
+    for key, count in top_five:
+        bar_length = int(count / max_count * 50)
+        bar = "#" * bar_length
+        print(key, bar, count)
 
 print("\nSkipped", skipped, "lines that didn't fit the expected format")
